@@ -1,0 +1,491 @@
+/* SCSS Variables */
+:root {
+  --primary-blue: #3b82f6;
+  --primary-green: #10b981;
+  --primary-purple: #8b5cf6;
+  --primary-orange: #f59e0b;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --border-color: #374151;
+}
+
+/* SCSS Mixins */
+@define-mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@define-mixin hover-lift {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+@define-mixin card-style {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* ATOMS */
+.logo {
+  @mixin flex-center;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.6s ease;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  @mixin flex-center;
+  gap: 8px;
+}
+
+.btn--primary {
+  background: var(--primary-blue);
+  color: white;
+  
+  &:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+  }
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--primary-blue);
+  color: var(--primary-blue);
+  
+  &:hover {
+    background: var(--primary-blue);
+    color: white;
+  }
+}
+
+/* MOLECULES */
+.dashboard-header {
+  @mixin flex-center;
+  justify-content: space-between;
+  background: var(--bg-primary);
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.dashboard-header__brand {
+  @mixin flex-center;
+  gap: 16px;
+}
+
+.dashboard-header__title {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.dashboard-nav {
+  display: flex;
+  gap: 24px;
+  
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.dashboard-nav__item {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: var(--primary-blue);
+    background: var(--bg-secondary);
+    transform: translateY(-2px);
+  }
+}
+
+/* Stat Card Molecule */
+.stat-card {
+  @mixin card-style;
+  @mixin hover-lift;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.stat-card__icon {
+  @mixin flex-center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  font-size: 24px;
+  color: white;
+}
+
+.stat-card--primary .stat-card__icon {
+  background: linear-gradient(135deg, var(--primary-blue), #8b5cf6);
+}
+
+.stat-card--success .stat-card__icon {
+  background: linear-gradient(135deg, var(--primary-green), #34d399);
+}
+
+.stat-card--warning .stat-card__icon {
+  background: linear-gradient(135deg, var(--primary-orange), #f59e0b);
+}
+
+.stat-card__title {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card__value {
+  color: var(--text-primary);
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.stat-card__trend {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-card__trend--positive {
+  color: var(--success-color);
+}
+
+.stat-card__trend--negative {
+  color: var(--danger-color);
+}
+
+/* User Card Molecule */
+.user-card {
+  @mixin card-style;
+  @mixin hover-lift;
+  padding: 32px;
+  cursor: pointer;
+}
+
+.user-nav {
+  @mixin flex-center;
+  justify-content: space-between;
+  margin-top: 24px;
+  gap: 16px;
+}
+
+/* News Ticker Molecule */
+.news-ticker {
+  @mixin card-style;
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+  color: white;
+  padding: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.news-ticker {
+  display: inline-block;
+  animation: marquee 15s linear infinite;
+}
+
+.news-item {
+  padding: 0 20px;
+  font-weight: 600;
+  font-size: 16px;
+  
+  &:hover {
+    color: #ffd700;
+  }
+}
+
+/* Theme Selector Molecule */
+.theme-selector {
+  @mixin card-style;
+  padding: 32px;
+}
+
+.theme-selector__label {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.theme-selector__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.theme-option {
+  @mixin flex-center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+
+  &:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-blue);
+  }
+}
+
+.theme-option--blue {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+.theme-option--green {
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+}
+
+.theme-option--purple {
+  border-color: var(--primary-purple);
+  color: var(--primary-purple);
+}
+
+.theme-option__icon {
+  font-size: 24px;
+}
+
+.theme-select {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+/* ORGANISMS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-title {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+/* Mobile Menu Molecule */
+.mobile-menu {
+  display: none;
+  background: var(--bg-primary);
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  
+  @media (max-width: 768px) {
+    &.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+}
+
+.mobile-menu__item {
+  padding: 16px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background 0.3s ease;
+  
+  &:hover {
+    background: var(--bg-secondary);
+  }
+}
+
+.mobile-menu-btn {
+  display: none;
+  
+  @media (max-width: 768px) {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+}
+
+/* Footer Organism */
+.dashboard-footer {
+  text-align: center;
+  padding: 40px 32px;
+  color: var(--text-secondary);
+  margin-top: 64px;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-actions {
+  @mixin flex-center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.footer-btn {
+  @mixin flex-center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+
+  &:hover {
+    background: var(--primary-blue);
+    color: white;
+    transform: scale(1.1);
+  }
+}
+
+/* Notification Atom */
+.notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 1000;
+}
+
+.notification.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40%, 43% {
+    transform: translateY(-15px);
+  }
+  70% {
+    transform: translateY(-7px);
+  }
+  90% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .theme-selector__options {
+    grid-template-columns: 1fr;
+  }
+  
+  .user-nav {
+    flex-direction: column;
+  }
+}

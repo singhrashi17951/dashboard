@@ -1,0 +1,135 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atomic Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- ORGANISM: Header -->
+  <header class="dashboard-header">
+    <div class="dashboard-header__brand">
+      <!-- ATOM: Logo -->
+      <div class="logo animate-pulse" onclick="rotateLogo()">AD</div>
+      <!-- ATOM: Title -->
+      <h1 class="dashboard-header__title">Admin Dashboard</h1>
+    </div>
+    <!-- MOLECULE: Navigation -->
+    <nav class="dashboard-nav">
+      <a href="#overview" class="dashboard-nav__item">📊 Overview</a>
+      <a href="#users" class="dashboard-nav__item">👥 Users</a>
+      <a href="#news" class="dashboard-nav__item">📰 News</a>
+      <a href="#settings" class="dashboard-nav__item">⚙️ Settings</a>
+    </nav>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <!-- MOLECULE: Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#overview" class="mobile-menu__item">📊 Overview</a>
+    <a href="#users" class="mobile-menu__item">👥 Users</a>
+    <a href="#news" class="mobile-menu__item">📰 News</a>
+    <a href="#settings" class="mobile-menu__item">⚙️ Settings</a>
+  </div>
+
+  <main class="dashboard-container">
+    <!-- ORGANISM: Stats Grid -->
+    <section id="overview" class="stats-grid">
+      <!-- MOLECULE: Stat Card -->
+      <div class="stat-card stat-card--primary" onclick="animateCounter('statUsers')">
+        <div class="stat-card__icon">👥</div>
+        <h3 class="stat-card__title">Total Users</h3>
+        <p class="stat-card__value" id="statUsers">2,456</p>
+        <p class="stat-card__trend stat-card__trend--positive">+12% ↗</p>
+      </div>
+      
+      <div class="stat-card stat-card--success" onclick="animateCounter('statRevenue')">
+        <div class="stat-card__icon">💰</div>
+        <h3 class="stat-card__title">Revenue</h3>
+        <p class="stat-card__value" id="statRevenue">$24.6K</p>
+        <p class="stat-card__trend stat-card__trend--positive">+8% ↗</p>
+      </div>
+      
+      <div class="stat-card stat-card--warning" onclick="animateCounter('statOrders')">
+        <div class="stat-card__icon">📦</div>
+        <h3 class="stat-card__title">Orders</h3>
+        <p class="stat-card__value" id="statOrders">1,234</p>
+        <p class="stat-card__trend stat-card__trend--negative">-3% ↘</p>
+      </div>
+    </section>
+
+    <!-- ORGANISM: User Spotlight -->
+    <section id="users" class="user-spotlight">
+      <h2 class="section-title">User Spotlight 🌟</h2>
+      <div class="user-card" id="userCard">
+        <!-- Dynamic user content -->
+      </div>
+      <div class="user-nav">
+        <button class="btn btn--outline" onclick="prevUser()">← Previous</button>
+        <button class="btn btn--primary" onclick="nextUser()">Next →</button>
+      </div>
+    </section>
+
+    <!-- ORGANISM: News Ticker -->
+    <section id="news" class="news-section">
+      <h2 class="section-title">Latest News 🚀</h2>
+      <div class="news-ticker" id="newsTicker">
+        <span class="news-item" data-news="Admissions Open">🎓 Admissions Open • </span>
+        <span class="news-item" data-news="AI Lab">🤖 AI Lab Inauguration • </span>
+        <span class="news-item" data-news="Hackathon">🏆 Hackathon Winners • </span>
+        <span class="news-item" data-news="Courses">📚 New Courses 2026 • </span>
+      </div>
+    </section>
+
+    <!-- ORGANISM: Settings Panel -->
+    <section id="settings" class="settings-panel">
+      <h2 class="section-title">Theme Settings ⚙️</h2>
+      <div class="theme-selector">
+        <label class="theme-selector__label">🎨 Color Theme</label>
+        <div class="theme-selector__options">
+          <button class="theme-option theme-option--blue" onclick="changeTheme('blue')">
+            <span class="theme-option__icon">🔵</span>
+            Blue
+          </button>
+          <button class="theme-option theme-option--green" onclick="changeTheme('green')">
+            <span class="theme-option__icon">🟢</span>
+            Green
+          </button>
+          <button class="theme-option theme-option--purple" onclick="changeTheme('purple')">
+            <span class="theme-option__icon">🟣</span>
+            Purple
+          </button>
+        </div>
+        
+        <label class="theme-selector__label">🌓 Theme Mode</label>
+        <select class="theme-select" id="themeSelect">
+          <option value="light">☀️ Light Mode</option>
+          <option value="dark">🌙 Dark Mode</option>
+        </select>
+      </div>
+    </section>
+  </main>
+
+  <!-- ORGANISM: Footer -->
+  <footer class="dashboard-footer">
+    <div class="footer-actions">
+      <button class="footer-btn" onclick="showNotification('🔔 Notifications enabled!')">🔔</button>
+      <button class="footer-btn" onclick="showNotification('❤️ Thank you!')">💬</button>
+      <button class="footer-btn" onclick="showNotification('⭐ Dashboard starred!')">⭐</button>
+    </div>
+    © <span id="year"></span> Atomic Dashboard | Made with ❤️
+  </footer>
+
+  <!-- ATOM: Notification -->
+  <div id="notification" class="notification">
+    <span id="notificationText">Hello!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html> 
